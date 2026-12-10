@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FAF6F0" />
+  <meta name="description" content="A little birthday scrapbook, made with care." />
+  <title>Happy birthday Swastikaa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper: #FAF6F0;
+      --ink: #24201E;
+      --muted: #766E67;
+      --rose: #D96B66;
+      --sage: #8A9A86;
+      --line: rgba(36, 32, 30, .12);
+      --shadow: 0 10px 30px rgba(36, 32, 30, .08);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", sans-serif;
+      --hand: "Caveat", cursive;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      opacity: .13;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+    button { font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--sage); outline-offset: 4px; }
+    img { display: block; max-width: 100%; }
+    .serif { font-family: var(--serif); }
+    .hand { font-family: var(--hand); }
+    .eyebrow {
+      color: var(--rose); font-size: .72rem; font-weight: 700;
+      letter-spacing: .18em; text-transform: uppercase;
+    }
+    .section-wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .section-heading { max-width: 650px; margin-bottom: 42px; }
+    .section-heading h2 {
+      margin: 12px 0 14px; font: 600 clamp(2.2rem, 5vw, 4rem)/1.05 var(--serif);
+      letter-spacing: -.045em;
+    }
+    .section-heading p { max-width: 510px; color: var(--muted); line-height: 1.8; }
+
+    /* ENTRY CARD */
+    .welcome {
+      position: fixed; inset: 0; z-index: 100;
+      display: grid; place-items: center; padding: 24px;
+      background: var(--paper);
+      transition: opacity .85s ease, visibility .85s ease;
+    }
+    .welcome.is-open { opacity: 0; visibility: hidden; pointer-events: none; }
+    .welcome-card {
+      position: relative; width: min(480px, 100%); padding: 58px 34px 48px;
+      text-align: center; background: #fffdfa; border: 1px solid rgba(36,32,30,.08);
+      border-radius: 8px 8px 22px 8px; box-shadow: 0 22px 70px rgba(36,32,30,.12);
+      transform: rotate(-1deg);
+    }
+    .welcome-card::before {
+      content: ""; position: absolute; top: -13px; left: 50%; width: 112px; height: 28px;
+      transform: translateX(-50%) rotate(2deg); background: rgba(217,107,102,.22);
+      border-left: 1px solid rgba(255,255,255,.5); border-right: 1px solid rgba(255,255,255,.5);
+    }
+    .seal {
+      display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 24px;
+      color: white; background: var(--rose); border-radius: 50%; font-size: 1.3rem;
+      box-shadow: 0 6px 16px rgba(217,107,102,.22);
+    }
+    .welcome-card h1 { margin: 0 0 12px; font: 600 clamp(2rem, 7vw, 3rem)/1.12 var(--serif); }
+    .welcome-card p { margin: 0 auto 28px; color: var(--muted); line-height: 1.7; }
+    .primary-btn {
+      min-height: 50px; padding: 0 24px; border: 0; border-radius: 999px;
+      color: #fff; background: var(--rose); cursor: pointer; font-weight: 700;
+      box-shadow: 0 8px 18px rgba(217,107,102,.2); transition: transform .2s, background .2s;
+    }
+    .primary-btn:hover { transform: translateY(-2px); background: #c85e59; }
+
+    /* HERO */
+    .hero {
+      min-height: 94svh; display: flex; flex-direction: column; justify-content: center;
+      align-items: center; position: relative; padding: 100px 24px 120px; text-align: center;
+      background:
+        radial-gradient(ellipse at 15% 20%, rgba(138,154,134,.12), transparent 32%),
+        radial-gradient(ellipse at 85% 78%, rgba(217,107,102,.10), transparent 30%);
+    }
+    .hero-stamp {
+      position: absolute; top: 12%; right: max(7%, calc((100vw - 1120px)/2));
+      width: 90px; height: 90px; display: grid; place-items: center; border: 1px solid rgba(217,107,102,.55);
+      border-radius: 50%; color: var(--rose); font: 600 1rem var(--hand); transform: rotate(12deg);
+    }
+    .hero-kicker { margin-bottom: 22px; }
+    .hero h1 {
+      max-width: 900px; margin: 0; font: 600 clamp(3.1rem, 9.3vw, 7.4rem)/.99 var(--serif);
+      letter-spacing: -.065em;
+    }
+    .hero h1 .word { display: inline-block; opacity: 0; transform: translateY(28px); animation: wordIn .75s cubic-bezier(.2,.7,.2,1) forwards; }
+    .hero h1 .accent { color: var(--rose); font-style: italic; }
+    @keyframes wordIn { to { opacity: 1; transform: translateY(0); } }
+    .hero-subtitle { min-height: 42px; margin: 26px 0 0; color: var(--muted); font: 500 clamp(1.35rem, 3vw, 2rem) var(--hand); }
+    .rotating-phrase { display: inline-block; color: var(--sage); transition: opacity .35s, transform .35s; }
+    .rotating-phrase.out { opacity: 0; transform: translateY(8px); }
+    .scroll-cue {
+      position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 12px; color: var(--muted);
+      font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .scroll-cue span { width: 1px; height: 34px; background: var(--rose); animation: cue 1.5s infinite; transform-origin: top; }
+    @keyframes cue { 50% { transform: scaleY(.5); opacity: .45; } }
+
+    /* SCRAPBOOK GALLERY */
+    .gallery-section { padding: 115px 0 125px; }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 46px 28px;
+      align-items: start;
+    }
+    .polaroid {
+      position: relative; grid-column: span 3; padding: 12px 12px 17px;
+      background: #fff; border: 1px solid rgba(36,32,30,.05); box-shadow: var(--shadow);
+      cursor: pointer; text-align: left; transition: transform .25s, box-shadow .25s;
+      border-radius: 2px; color: inherit;
+    }
+    .polaroid:nth-child(1) { grid-column: 2 / span 3; transform: rotate(-2.4deg); margin-top: 18px; }
+    .polaroid:nth-child(2) { grid-column: 6 / span 3; transform: rotate(1.7deg); margin-top: 75px; }
+    .polaroid:nth-child(3) { grid-column: 10 / span 3; transform: rotate(-1.2deg); margin-top: 5px; }
+    .polaroid:nth-child(4) { grid-column: 3 / span 3; transform: rotate(1.4deg); margin-top: 15px; }
+    .polaroid:nth-child(5) { grid-column: 7 / span 3; transform: rotate(-1.8deg); margin-top: 70px; }
+    .polaroid:hover { z-index: 2; transform: rotate(0) translateY(-8px) scale(1.025); box-shadow: 0 18px 40px rgba(36,32,30,.14); }
+    .polaroid img { width: 100%; aspect-ratio: 4 / 4.5; object-fit: cover; background: #e8e0d6; }
+    .polaroid .tape {
+      position: absolute; top: -10px; left: 50%; width: 74px; height: 22px; z-index: 1;
+      transform: translateX(-50%) rotate(-3deg); background: rgba(217,107,102,.25);
+      border-inline: 1px solid rgba(255,255,255,.5);
+    }
+    .polaroid:nth-child(even) .tape { background: rgba(138,154,134,.28); transform: translateX(-50%) rotate(3deg); }
+    .photo-caption { display: block; padding: 10px 4px 0; font: 600 1.55rem/1.05 var(--hand); }
+    .photo-index { display: block; padding: 5px 4px 0; color: #a49b92; font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; }
+
+    /* LITTLE GAME */
+    .game-section { padding: 105px 0 120px; background: #efeee6; position: relative; }
+    .game-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 56px; align-items: center; }
+    .game-copy h2 { margin: 12px 0 16px; font: 600 clamp(2.2rem, 5vw, 3.8rem)/1.06 var(--serif); letter-spacing: -.04em; }
+    .game-copy p { color: var(--muted); line-height: 1.8; }
+    .game-instructions { margin-top: 22px; color: var(--sage); font: 600 1.45rem var(--hand); }
+    .game-card {
+      padding: 22px; border-radius: 18px; background: #fffdfa; box-shadow: var(--shadow);
+      border: 1px solid rgba(36,32,30,.06);
+    }
+    .game-top { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 14px; }
+    .game-top strong { font: 600 1.35rem var(--serif); }
+    .score { color: var(--rose); font-size: .8rem; font-weight: 700; }
+    .game-arena {
+      height: 310px; position: relative; overflow: hidden; border-radius: 12px;
+      background: linear-gradient(180deg, #f7f1e8, #f2e9dc);
+      border: 1px dashed rgba(138,154,134,.45); touch-action: none; user-select: none;
+    }
+    .game-arena::before {
+      content: "♡"; position: absolute; top: 16px; right: 22px; color: rgba(217,107,102,.15);
+      font: 5rem var(--serif); transform: rotate(15deg);
+    }
+    .falling-heart {
+      position: absolute; top: -34px; font-size: 27px; line-height: 1;
+      filter: drop-shadow(0 3px 3px rgba(36,32,30,.12)); pointer-events: none;
+      animation: fall linear forwards;
+    }
+    @keyframes fall { to { transform: translateY(360px) rotate(35deg); } }
+    .basket {
+      position: absolute; bottom: 12px; left: 50%; width: 76px; height: 43px;
+      transform: translateX(-50%); display: grid; place-items: center;
+      color: #fff; background: var(--sage); border-radius: 10px 10px 22px 22px;
+      box-shadow: 0 5px 10px rgba(36,32,30,.12); font-size: 1.4rem; pointer-events: none;
+    }
+    .game-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 15px; }
+    .game-controls p { margin: 0; color: var(--muted); font-size: .76rem; line-height: 1.5; }
+    .small-btn {
+      min-height: 44px; padding: 0 17px; border: 1px solid var(--line); border-radius: 999px;
+      color: var(--ink); background: transparent; cursor: pointer; font-size: .78rem; font-weight: 700;
+    }
+    .small-btn:hover { background: #f7eee8; }
+    .reason-pop {
+      display: none; position: absolute; inset: 0; z-index: 4; padding: 24px;
+      place-items: center; text-align: center; background: rgba(250,246,240,.95); backdrop-filter: blur(5px);
+    }
+    .reason-pop.show { display: grid; }
+    .reason-inner { max-width: 340px; }
+    .reason-inner .hand { color: var(--rose); font-size: 1.4rem; }
+    .reason-inner h3 { margin: 8px 0; font: 600 2rem var(--serif); }
+    .reason-inner p { color: var(--muted); line-height: 1.7; }
+    .voucher {
+      display: none; margin-top: 20px; padding: 24px; border: 1px dashed var(--rose);
+      background: #fffaf5; text-align: center; transform: rotate(-1deg);
+    }
+    .voucher.show { display: block; animation: voucherIn .7s ease both; }
+    @keyframes voucherIn { from { opacity: 0; transform: translateY(15px) rotate(-1deg); } to { opacity: 1; transform: translateY(0) rotate(-1deg); } }
+    .voucher .hand { color: var(--rose); font-size: 1.35rem; }
+    .voucher h3 { margin: 6px 0; font: 600 1.8rem var(--serif); }
+    .voucher p { margin: 5px 0; color: var(--muted); font-size: .8rem; }
+
+    /* LETTER */
+    .letter-section { padding: 120px 0 135px; }
+    .letter-sheet {
+      position: relative; max-width: 790px; margin: 0 auto; padding: 66px clamp(25px, 8vw, 85px) 58px;
+      background-color: #fffdf8;
+      background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 37px, rgba(138,154,134,.16) 38px, transparent 39px);
+      box-shadow: 0 16px 50px rgba(36,32,30,.09); border-radius: 3px 3px 16px 3px;
+      transform: rotate(.35deg);
+    }
+    .letter-sheet::before { content: ""; position: absolute; top: 0; bottom: 0; left: 42px; width: 1px; background: rgba(217,107,102,.2); }
+    .letter-date { text-align: right; color: var(--muted); font: 1.25rem var(--hand); }
+    .letter-sheet h2 { margin: 15px 0 24px; font: 600 clamp(2rem, 5vw, 3.2rem) var(--serif); }
+    .letter-body { white-space: pre-line; color: #504842; font: 1.13rem/2.08 var(--hand); }
+    .signature { margin-top: 24px; color: var(--rose); font: 600 2.25rem var(--hand); }
+
+    footer { padding: 28px 24px 36px; text-align: center; color: #8c837b; font-size: .7rem; letter-spacing: .08em; }
+    footer span { color: var(--rose); }
+
+    /* MUSIC BUTTON */
+    .music-toggle {
+      position: fixed; right: 22px; bottom: 22px; z-index: 30; width: 56px; height: 56px;
+      border: 1px solid rgba(36,32,30,.1); border-radius: 50%; background: #fffdfa;
+      box-shadow: var(--shadow); color: var(--rose); cursor: pointer; display: grid; place-items: center;
+    }
+    .record { width: 31px; height: 31px; border-radius: 50%; display: grid; place-items: center; background: repeating-radial-gradient(circle, #49413c 0 2px, #61564f 3px 4px); }
+    .record::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #e6c5a6; }
+    .music-toggle.playing .record { animation: spin 4s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 80; display: none; place-items: center; padding: 24px;
+      background: rgba(36,32,30,.78); backdrop-filter: blur(5px);
+    }
+    .lightbox.open { display: grid; }
+    .lightbox-panel {
+      position: relative; width: min(860px, 100%); max-height: 90svh; overflow: auto;
+      display: grid; grid-template-columns: 1.1fr .9fr; background: #fffdfa; border-radius: 8px;
+      box-shadow: 0 25px 80px rgba(0,0,0,.2);
+    }
+    .lightbox-panel img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; }
+    .memory-note { padding: 50px 34px; align-self: center; }
+    .memory-note .hand { color: var(--rose); font-size: 1.4rem; }
+    .memory-note h3 { font: 600 2rem var(--serif); margin: 8px 0 15px; }
+    .memory-note p { color: var(--muted); line-height: 1.8; }
+    .close-lightbox {
+      position: absolute; top: 12px; right: 12px; z-index: 2; width: 44px; height: 44px;
+      border: 0; border-radius: 50%; background: #fff; cursor: pointer; font-size: 1.3rem;
+    }
+
+    @media (max-width: 850px) {
+      .polaroid { grid-column: span 4; }
+      .polaroid:nth-child(1) { grid-column: 1 / span 4; }
+      .polaroid:nth-child(2) { grid-column: 5 / span 4; }
+      .polaroid:nth-child(3) { grid-column: 9 / span 4; }
+      .polaroid:nth-child(4) { grid-column: 2 / span 4; }
+      .polaroid:nth-child(5) { grid-column: 7 / span 4; }
+      .game-layout { grid-template-columns: 1fr; gap: 28px; }
+      .hero-stamp { top: 7%; right: 7%; width: 70px; height: 70px; }
+    }
+    @media (max-width: 600px) {
+      .section-wrap { width: min(100% - 36px, 500px); }
+      .hero { min-height: 88svh; padding-inline: 18px; }
+      .hero-stamp { top: 5%; right: 8%; width: 62px; height: 62px; font-size: .85rem; }
+      .hero h1 { font-size: clamp(3rem, 15vw, 5rem); }
+      .gallery-section, .letter-section { padding: 82px 0; }
+      .section-heading { margin-bottom: 30px; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 18px; }
+      .polaroid, .polaroid:nth-child(n) { grid-column: auto; margin-top: 0; padding: 9px 9px 13px; }
+      .polaroid:nth-child(2n) { transform: rotate(2deg); }
+      .polaroid:nth-child(2n+1) { transform: rotate(-2deg); }
+      .photo-caption { font-size: 1.25rem; }
+      .photo-index { font-size: .5rem; }
+      .game-section { padding: 82px 0; }
+      .game-card { padding: 14px; }
+      .game-arena { height: 290px; }
+      .game-controls { align-items: flex-start; }
+      .letter-sheet { padding: 48px 24px 42px 42px; }
+      .letter-sheet::before { left: 26px; }
+      .letter-body { font-size: 1.05rem; }
+      .lightbox-panel { grid-template-columns: 1fr; max-height: 88svh; }
+      .lightbox-panel img { min-height: 0; max-height: 48svh; aspect-ratio: 4/3; }
+      .memory-note { padding: 25px 24px 30px; }
+      .memory-note h3 { font-size: 1.6rem; }
+      .music-toggle { right: 14px; bottom: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ENTRY OVERLAY -->
+  <div class="welcome" id="welcome">
+    <div class="welcome-card">
+      <div class="seal">♡</div>
+      <div class="eyebrow">A little envelope, just for you</div>
+      <h1 class="serif">A little something I made for you...</h1>
+      <p>A small birthday surprise, put together to make your day a little more special.</p>
+      <button class="primary-btn" id="openCard">Open Your Birthday Card <span aria-hidden="true">↗</span></button>
+    </div>
+  </div>
+
+  <audio id="birthdayMusic" loop preload="none">
+    <source src="./assets/audio/Until_I_Found_You.mp3" type="audio/mpeg">
+  </audio>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-stamp" aria-hidden="true">made<br>with care ♡</div>
+      <div class="hero-kicker eyebrow">A day that's all yours · 01 / 04</div>
+      <h1 class="serif" id="heroTitle" aria-label="Happy Birthday, Your Name">
+        <span class="word">Happy</span> <span class="word">Birthday,</span><br>
+        <span class="word accent">Swastikaa Kundu</span>
+      </h1>
+      <p class="hero-subtitle">To <span class="rotating-phrase" id="rotatingPhrase">a special person</span></p>
+      <div class="scroll-cue">there's more <span></span></div>
+    </section>
+    <section class="gallery-section" id="memories">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div class="eyebrow">Little moments to remember · 02 / 04</div>
+          <h2 class="serif">A few moments <em>worth remembering.</em></h2>
+          <p>A tiny collection of smiles, little details, and lovely moments. Tap a photo to open its memory.</p>
+        </div>
+        <div class="gallery-grid">
+          <button class="polaroid" data-title="A moment of happiness" data-note="Some moments are beautiful simply because they happened.">
+            <span class="tape"></span>
+            <img src="./assets/image/1.jpeg" alt="A happy selfie" loading="lazy">
+            <span class="photo-caption">A smile worth remembering ♡</span><span class="photo-index">Memory no. 01</span>
+          </button>
+          <button class="polaroid" data-title="A lovely little moment" data-note="A little snapshot of a day worth remembering.">
+            <span class="tape"></span>
+            <img src="./assets/image/2.jpeg" alt="A personal photo" loading="lazy">
+            <span class="photo-caption">Your own little world</span><span class="photo-index">Memory no. 02</span>
+          </button>
+          <button class="polaroid" data-title="Simply you" data-note="There's something lovely about the little things that make you who you are.">
+            <span class="tape"></span>
+            <img src="./assets/image/3.jpeg" alt="A personal photo" loading="lazy">
+            <span class="photo-caption">Effortlessly beautiful</span><span class="photo-index">Memory no. 03</span>
+          </button>
+          <button class="polaroid" data-title="A frame of happiness" data-note="A simple moment, a lovely smile, and a memory worth keeping.">
+            <span class="tape"></span>
+            <img src="./assets/image/4.jpeg" alt="A personal photo" loading="lazy">
+            <span class="photo-caption">A frame of happiness</span><span class="photo-index">Memory no. 04</span>
+          </button>
+          <button class="polaroid" data-title="A little moment in time" data-note="Some memories deserve a special place, even as time moves on.">
+            <span class="tape"></span>
+            <img src="./assets/image/5.jpeg" alt="A personal photo" loading="lazy">
+            <span class="photo-caption">A little moment in time</span><span class="photo-index">Memory no. 05</span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <section class="game-section" id="little-game">
+      <div class="section-wrap game-layout">
+        <div class="game-copy">
+          <div class="eyebrow">A little game for you · 03 / 04</div>
+          <h2 class="serif">Catch some happy <em>moments.</em></h2>
+          <p>Move the little basket and catch the falling hearts. Every three hearts unlock a note. Catch ten to discover a special birthday surprise.</p>
+          <div class="game-instructions">Ready for a little fun? ♡</div>
+        </div>
+        <div>
+          <div class="game-card">
+            <div class="game-top"><strong>Catch the little hearts</strong><span class="score"><span id="score">0</span> / 10 hearts</span></div>
+            <div class="game-arena" id="gameArena" tabindex="0" aria-label="Game area. Move your basket to catch falling hearts using mouse, touch, or arrow keys.">
+              <div class="basket" id="basket">♡</div>
+              <div class="reason-pop" id="reasonPop" role="status" aria-live="polite">
+                <div class="reason-inner">
+                  <div class="hand">A little reminder...</div>
+                  <h3 id="reasonTitle">A beautiful heart.</h3>
+                  <p id="reasonText">Your kindness makes you special.</p>
+                  <button class="primary-btn" id="continueGame">Catch some more ♡</button>
+                </div>
+              </div>
+            </div>
+            <div class="game-controls">
+              <p>Drag / move to steer · ← → keys also work<br>Catch 3 hearts to unlock each note.</p>
+              <button class="small-btn" id="startGame">Start game</button>
+            </div>
+          </div>
+          <div class="voucher" id="voucher">
+            <div class="hand">A little birthday treat</div>
+            <h3>A day full of little joys</h3>
+            <p>Wishing you good food, happy moments, laughter and all your favourite things. ♡</p>
+            <div class="hand">With warm wishes ♡</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="letter-section" id="letter">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div class="eyebrow">A note from me to you · 04 / 04</div>
+          <h2 class="serif">One last thing...</h2>
+        </div>
+        <article class="letter-sheet">
+          <div class="letter-date" id="letterDate">December 11, 2026</div>
+          <h2>A little note,</h2>
+          <div class="letter-body">Happy Birthday ♡!
+
+I hope this year brings you endless happiness, peaceful days, beautiful experiences, and countless reasons to smile.
+
+Thank you for being yourself. Thank you for the laughter, the little moments, the random conversations, and all those ordinary days that somehow became special.
+
+Some moments may seem small at the time, but they turn into memories worth keeping. I'm genuinely glad I got to experience those moments.
+
+I hope you never stop smiling, dreaming, or being the wonderful person you are. May life surprise you with beautiful things and give you everything your heart wishes for.
+
+Enjoy your special day, make beautiful memories, and never forget how special you are.</div>
+          <div class="signature">Happy Birthday! 🤍</div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>made with care, for your special day <span>♡</span></footer>
+
+  <button class="music-toggle" id="musicToggle" aria-label="Play background music" title="Toggle music"><span class="record"></span></button>
+
+  <!-- PHOTO LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="memoryTitle">
+    <div class="lightbox-panel">
+      <button class="close-lightbox" id="closeLightbox" aria-label="Close memory">×</button>
+      <img id="lightboxImage" src="" alt="">
+      <div class="memory-note">
+        <div class="hand">A moment worth remembering</div>
+        <h3 id="memoryTitle">A little memory</h3>
+        <p id="memoryText"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    const HER_NAME = "Swastikaa";
+    const PHRASES = ["a special person", "a lovely smile", "simply wonderful", "a little sunshine"];
+    const LOVE_REASONS = [
+      "Your kindness makes you special.",
+      "Your smile can brighten an ordinary day.",
+      "You have a lovely way of making people feel seen.",
+      "You deserve all the happiness life has to offer."
+    ];
+
+    document.querySelector("#heroTitle .accent").textContent = HER_NAME;
+    document.querySelector("#heroTitle").setAttribute("aria-label", `Happy Birthday, ${HER_NAME}`);
+
+    const audio = document.getElementById("birthdayMusic");
+    const welcome = document.getElementById("welcome");
+    const musicToggle = document.getElementById("musicToggle");
+    let musicOn = false;
+    let fadeTimer;
+
+    function setMusicButton(playing) {
+      musicOn = playing;
+      musicToggle.classList.toggle("playing", playing);
+      musicToggle.setAttribute("aria-label", playing ? "Pause background music" : "Play background music");
+    }
+    async function playMusic() {
+      try {
+        audio.volume = 0;
+        await audio.play();
+        setMusicButton(true);
+        clearInterval(fadeTimer);
+        fadeTimer = setInterval(() => {
+          if (audio.volume < .38) audio.volume = Math.min(.38, audio.volume + .025);
+          else clearInterval(fadeTimer);
+        }, 180);
+      } catch (error) {
+        setMusicButton(false);
+      }
+    }
+    document.getElementById("openCard").addEventListener("click", () => {
+      welcome.classList.add("is-open");
+      playMusic();
+    });
+    musicToggle.addEventListener("click", async () => {
+      if (audio.paused) await playMusic();
+      else { audio.pause(); setMusicButton(false); }
+    });
+
+    document.querySelectorAll(".hero h1 .word").forEach((word, index) => {
+      word.style.animationDelay = `${.25 + index * .22}s`;
+    });
+
+    const phraseEl = document.getElementById("rotatingPhrase");
+    let phraseIndex = 0;
+    setInterval(() => {
+      phraseEl.classList.add("out");
+      setTimeout(() => {
+        phraseIndex = (phraseIndex + 1) % PHRASES.length;
+        phraseEl.textContent = PHRASES[phraseIndex];
+        phraseEl.classList.remove("out");
+      }, 350);
+    }, 2600);
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    document.querySelectorAll(".polaroid").forEach(card => {
+      card.addEventListener("click", () => {
+        const image = card.querySelector("img");
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        document.getElementById("memoryTitle").textContent = card.dataset.title;
+        document.getElementById("memoryText").textContent = card.dataset.note;
+        lightbox.classList.add("open");
+        document.getElementById("closeLightbox").focus();
+      });
+    });
+    function closeLightbox() { lightbox.classList.remove("open"); }
+    document.getElementById("closeLightbox").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", event => { if (event.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeLightbox();
+    });
+
+    const arena = document.getElementById("gameArena");
+    const basket = document.getElementById("basket");
+    const scoreEl = document.getElementById("score");
+    const reasonPop = document.getElementById("reasonPop");
+    const voucher = document.getElementById("voucher");
+    const startBtn = document.getElementById("startGame");
+    let score = 0, running = false, paused = false, basketX = 50;
+    let spawnTimer = null, gameLoop = null, hearts = [], reasonIndex = 0;
+    const milestones = [3, 6, 9];
+    const keys = { left: false, right: false };
+
+    function moveBasket(clientX) {
+      const rect = arena.getBoundingClientRect();
+      basketX = Math.max(8, Math.min(92, ((clientX - rect.left) / rect.width) * 100));
+      basket.style.left = `${basketX}%`;
+    }
+    arena.addEventListener("pointermove", event => {
+      if (running && !paused && event.pointerType !== "touch") moveBasket(event.clientX);
+    });
+    arena.addEventListener("pointerdown", event => {
+      if (running && !paused) { arena.setPointerCapture(event.pointerId); moveBasket(event.clientX); }
+    });
+    arena.addEventListener("pointermove", event => {
+      if (running && !paused && event.pointerType === "touch") moveBasket(event.clientX);
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft") { keys.left = true; event.preventDefault(); }
+      if (event.key === "ArrowRight") { keys.right = true; event.preventDefault(); }
+    });
+    document.addEventListener("keyup", event => {
+      if (event.key === "ArrowLeft") keys.left = false;
+      if (event.key === "ArrowRight") keys.right = false;
+    });
+
+    function spawnHeart() {
+      if (!running || paused) return;
+      const el = document.createElement("span");
+      el.className = "falling-heart";
+      el.textContent = Math.random() > .18 ? "♥" : "♡";
+      el.style.color = Math.random() > .5 ? "#D96B66" : "#8A9A86";
+      const x = 5 + Math.random() * 90;
+      el.style.left = `${x}%`;
+      const duration = 3.1 + Math.random() * 1.5;
+      el.style.animationDuration = `${duration}s`;
+      arena.appendChild(el);
+      hearts.push({ el, x, y: -30, speed: 1.45 + Math.random() * .7 });
+    }
+
+    function showReason() {
+      paused = true;
+      const reason = LOVE_REASONS[reasonIndex % LOVE_REASONS.length];
+      document.getElementById("reasonTitle").textContent = ["A beautiful heart.", "A lovely smile.", "Simply wonderful."][reasonIndex % 3];
+      document.getElementById("reasonText").textContent = reason;
+      reasonIndex++;
+      reasonPop.classList.add("show");
+    }
+
+    function finishGame() {
+      running = false;
+      clearInterval(spawnTimer);
+      cancelAnimationFrame(gameLoop);
+      hearts.forEach(h => h.el.remove());
+      hearts = [];
+      voucher.classList.add("show");
+      startBtn.textContent = "Play again";
+      if (window.confetti) {
+        confetti({ particleCount: 120, spread: 75, origin: { y: .65 }, colors: ["#D96B66", "#8A9A86", "#E8C9A7", "#FAF6F0"] });
+        setTimeout(() => confetti({ particleCount: 65, angle: 60, spread: 55, origin: { x: 0 } }), 250);
+        setTimeout(() => confetti({ particleCount: 65, angle: 120, spread: 55, origin: { x: 1 } }), 400);
+      }
+    }
+
+    function tick() {
+      if (!running) return;
+      if (!paused) {
+        if (keys.left) moveBasket(arena.getBoundingClientRect().left + arena.clientWidth * (basketX / 100) - 7);
+        if (keys.right) moveBasket(arena.getBoundingClientRect().left + arena.clientWidth * (basketX / 100) + 7);
+        const arenaRect = arena.getBoundingClientRect();
+        const basketRect = basket.getBoundingClientRect();
+        hearts.forEach((heart, index) => {
+          heart.y += heart.speed;
+          heart.el.style.top = `${heart.y}px`;
+          const heartRect = heart.el.getBoundingClientRect();
+          const caught = heartRect.bottom >= basketRect.top + 4 &&
+            heartRect.top <= basketRect.bottom &&
+            heartRect.right >= basketRect.left &&
+            heartRect.left <= basketRect.right;
+          if (caught) {
+            heart.el.remove();
+            hearts.splice(index, 1);
+            score++;
+            scoreEl.textContent = score;
+            if (score >= 10) { finishGame(); return; }
+            if (milestones.includes(score)) showReason();
+          } else if (heart.y > arena.clientHeight + 40) {
+            heart.el.remove();
+            hearts.splice(index, 1);
+          }
+        });
+      }
+      if (running) gameLoop = requestAnimationFrame(tick);
+    }
+
+    function startGame() {
+      score = 0; reasonIndex = 0; basketX = 50; hearts.forEach(h => h.el.remove()); hearts = [];
+      scoreEl.textContent = "0"; basket.style.left = "50%";
+      reasonPop.classList.remove("show"); voucher.classList.remove("show");
+      running = true; paused = false; startBtn.textContent = "Playing…";
+      clearInterval(spawnTimer); spawnTimer = setInterval(spawnHeart, 850);
+      cancelAnimationFrame(gameLoop); gameLoop = requestAnimationFrame(tick);
+      arena.focus();
+    }
+    startBtn.addEventListener("click", startGame);
+    document.getElementById("continueGame").addEventListener("click", () => {
+      reasonPop.classList.remove("show");
+      paused = false;
+    });
+
+    document.getElementById("letterDate").textContent =
+      new Intl.DateTimeFormat("en", { month: "long", day: "numeric", year: "numeric" }).format(new Date());
+  </script>
+</body>
+</html>
